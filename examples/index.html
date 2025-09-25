@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Electron OS Integration Pro - Exemplo</title>
+    <!-- Estilo simples para organizar a interface -->
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .module-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            min-width: 300px;
+            flex-grow: 1;
+        }
+        h2 {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        pre {
+            background-color: #e9e9e9;
+            padding: 10px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 12px;
+        }
+        input[type="range"] {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Card para o Módulo Power -->
+    <div class="module-card">
+        <h2>⚡ Power</h2>
+        <button id="get-battery">Obter Estado da Bateria</button>
+        <button id="prevent-sleep">Prevenir Suspensão</button>
+        <button id="allow-sleep">Permitir Suspensão</button>
+        <pre id="power-output">Saída do Módulo Power...</pre>
+    </div>
+
+    <!-- Card para o Módulo Storage -->
+    <div class="module-card">
+        <h2>☁️ Storage</h2>
+        <button id="get-cloud">Detectar Serviços de Nuvem</button>
+        <button id="watch-dir">Monitorar Diretório (Home)</button>
+        <button id="stop-watch">Parar Monitoramento</button>
+        <pre id="storage-output">Saída do Módulo Storage...</pre>
+    </div>
+
+    <!-- Card para o Módulo Audio -->
+    <div class="module-card">
+        <h2>🔊 Audio</h2>
+        <button id="get-volume">Obter Volume</button>
+        <button id="is-muted">Verificar Mudo</button>
+        <button id="get-device">Obter Dispositivo Padrão</button>
+        <p>Definir Volume:</p>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01">
+        <pre id="audio-output">Saída do Módulo Audio...</pre>
+    </div>
+
+    <!-- Card para o Módulo Display -->
+    <div class="module-card">
+        <h2>🖥️ Display</h2>
+        <button id="is-hdr">Verificar HDR</button>
+        <button id="get-brightness">Obter Brilho</button>
+        <p>Definir Brilho:</p>
+        <input type="range" id="brightness-slider" min="0" max="1" step="0.01">
+        <pre id="display-output">Saída do Módulo Display...</pre>
+    </div>
+
+    <!-- Card para o Módulo Sensors -->
+    <div class="module-card">
+        <h2>💡 Sensors</h2>
+        <button id="get-light">Obter Luz Ambiente</button>
+        <pre id="sensors-output">Saída do Módulo Sensors...</pre>
+    </div>
+
+    <!-- Card para o Módulo Notifications -->
+    <div class="module-card">
+        <h2>🔔 Notifications</h2>
+        <button id="send-notification">Enviar Notificação de Teste</button>
+        <pre id="notifications-output">Aguardando interação com a notificação...</pre>
+    </div>
+
+    <!-- Script que fará a ponte com o main.js do Electron -->
+    <script src="./renderer.js"></script>
+</body>
+</html>

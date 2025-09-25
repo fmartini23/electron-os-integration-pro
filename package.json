@@ -1,0 +1,54 @@
+{
+    "name": "electron-os-integration-pro",
+    "version": "0.1.0",
+    "description": "An Electron module that provides high-level APIs for deep OS integration (power, storage, cloud, and sensors).",
+    "main": "src/index.js",
+    "author": {
+      "name": "Fernando Martini",
+      "url": "https://github.com/fmartini23"
+    },
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/fmartini23/electron-os-integration-pro.git"
+    },
+    "bugs": {
+      "url": "https://github.com/fmartini23/electron-os-integration-pro/issues"
+    },
+    "homepage": "https://github.com/fmartini23/electron-os-integration-pro#readme",
+    "keywords": [
+      "electron",
+      "os",
+      "integration",
+      "native",
+      "power",
+      "battery",
+      "storage",
+      "cloud",
+      "icloud",
+      "onedrive",
+      "gdrive",
+      "sensors",
+      "filesystem"
+    ],
+    "scripts": {
+      "install": "node-gyp rebuild",
+      "build": "node-gyp build",
+      "rebuild": "node-gyp rebuild",
+      "clean": "node-gyp clean",
+      "test": "echo \"Error: no test specified\" && exit 1",
+      "start-example": "electron examples/main.js"
+    },
+    "gypfile": true,
+    "dependencies": {
+      "node-addon-api": "^7.1.0"
+    },
+    "devDependencies": {
+      "electron": "^28.0.0",
+      "node-gyp": "^10.0.1"
+    },
+    "peerDependencies": {
+      "electron": ">=20.0.0"
+    }
+  }
+  
